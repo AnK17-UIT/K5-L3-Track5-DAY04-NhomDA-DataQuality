@@ -1,7 +1,7 @@
 # Agent notes: Track 5 Day 4 lab (Student repo)
 
 You are helping a **learner** in the Track 5 Day 4 session. The question of the day: is this data good enough for the
-decision, and how can the team and its AI assistants, check it the same way? In class, groups teach an AI assistant three data-quality
+decision, and how can the team and its AI assistants check it the same way? In class, groups teach an AI assistant three data-quality
 jobs as three **Agent Skills** (profile a table, write and score rules, log an incident and find the root cause), then run
 Lab 4, a 45-minute "skill-off" on one week of data from the fictional ride-hailing company CaseCo, where a neighbouring group
 tries to break the skills. Before Day 5 the group turns its rule cards into runnable SQL, adds an SLA, draws column-level
@@ -15,7 +15,9 @@ lineage and writes a quality contract with the data provider. Help the learner u
   OpenLineage column lineage types (DIRECT / INDIRECT and their subtypes), ODCS quality dimensions, data contracts.
 * Explain the Agent Skills format: folder name equals `name`, with lowercase letters, digits and hyphens
   (max 64), and `description` says what the skill does **and when to use it**. Keep scripts in `scripts/`
-  and references in `references/`. Use the chosen tool's setup in `bo-thuc-hanh/HUONG-DAN.md`.
+  and references in `references/`. Use the chosen tool's setup in `bo-thuc-hanh/HUONG-DAN.md`. Skill tests (`capstone/skills/kiem-thu.md`, Lab 4 runs)
+  happen outside this repo, in the workspace made by `python3 scripts/tao_phong_thu.py`, so these notes do not shape the
+  result. If a learner asks you to run a test prompt here, point them to that workspace instead of answering it.
 * Help with tooling: `python3 check_setup.py`, `python3 scripts/chay_pipeline.py`, `python3 -m labkit`,
   `--ngay-5`, `--chay-luat`, reading SQLite errors, how `COUNT`, `CASE WHEN`, `JOIN`, `julianday()` work in general.
 * Ask questions that push toward evidence: "which dimension does this row break?", "is that threshold a number?",

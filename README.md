@@ -159,9 +159,9 @@ labkit/              python3 -m labkit [--ngay-5 | --chay-luat]: tự kiểm bà
 |---|---|---|
 | `python3: command not found` | Windows dùng tên `python` hoặc `py` | chạy `py check_setup.py` |
 | Claude web không nhận file ZIP | nén các file bên trong thay vì cả thư mục, hoặc tên thư mục khác `name` | `unzip -l ten.zip`: mọi dòng phải bắt đầu bằng `ten-skill/` |
-| Claude web báo description quá dài | trình tải của Claude web có thể áp dụng giới hạn riêng | xem lỗi của trình tải và rút gọn mô tả, giữ phần "khi nào dùng" |
+| Claude web báo description quá dài | Claude web giới hạn 200 ký tự và không nhận `<`, `>` (Agent Skills cho phép 1024) | xem `[CẢNH BÁO]` của `labkit`, rút gọn mô tả, giữ phần "khi nào dùng" |
 | Trợ lý không mở skill | `description` không nói khi nào dùng, hoặc chưa bật skill, hoặc dùng cuộc trò chuyện cũ | sửa description, bật skill, mở cuộc trò chuyện mới |
-| Codex hoặc Antigravity không thấy skill | sai workspace hoặc đường dẫn | mở gốc repo và kiểm tra `.agents/skills/<name>/SKILL.md` |
+| Codex hoặc Antigravity không thấy skill | sai workspace hoặc chưa tạo workspace kiểm thử | chạy `python3 scripts/tao_phong_thu.py`, mở thư mục `…-phong-thu` và kiểm tra `.agents/skills/<name>/SKILL.md` |
 | `[LỖI] DQ-R0x: phải trả về đúng một số` | câu SQL trả về nhiều dòng | bọc bằng `SELECT COUNT(*) FROM (...)` |
 | `[LỖI] ... SQLite báo lỗi: not authorized` | quy tắc có `CREATE`, `UPDATE`, `DELETE` | quy tắc chỉ được đọc: một câu `SELECT` hoặc `WITH ... SELECT` |
 | `không có trong pipeline du-lieu/sql/` | cột lineage gõ sai hoặc là cột không tồn tại | chạy `python3 scripts/chay_pipeline.py` để xem tên cột thật |

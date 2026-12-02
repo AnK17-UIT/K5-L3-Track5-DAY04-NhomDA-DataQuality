@@ -109,7 +109,8 @@ details summary{cursor:pointer;font-weight:600}
 <h3>Trong bộ thực hành có gì</h3>
 <div class="tw"><table>
 <tr><th>Thư mục, file</th><th>Dùng lúc nào</th></tr>
-<tr><td><code>skill-mau/</code></td><td>Ba skill có chỗ trống <code>TODO</code>. Bạn điền trong ba chu trình.</td></tr>
+<tr><td><code>capstone/skills/</code></td><td>Ba skill có chỗ trống <code>TODO</code>. Bạn điền ở đây trong ba chu trình.</td></tr>
+<tr><td><code>bo-thuc-hanh/skill-mau/</code></td><td>Bản gốc của ba skill, chỉ để đối chiếu. Không sửa ở đây.</td></tr>
 <tr><td><code>du-lieu/chuyen_di_10_dong.csv</code></td><td>Chu trình 1: 10 dòng chuyến đi, giống bảng trên slide.</td></tr>
 <tr><td><code>du-lieu/chuyen_di_tuan48.csv</code><br><code>du-lieu/thanh_toan_tuan48.csv</code></td><td>Lab 4: dữ liệu CaseCo tuần 23–29/11/2026, trích lúc 06:00 ngày 30/11/2026. Có lỗi cài sẵn. Toàn bộ là dữ liệu giả lập.</td></tr>
 <tr><td><code>bo-sung/</code></td><td>Script <code>profile.py</code>. Chỉ mở ở chặng 2 của Lab 4.</td></tr>
@@ -131,12 +132,12 @@ details summary{cursor:pointer;font-weight:600}
 <p>Skill đáng làm khi một việc lặp lại và bạn muốn nó được làm giống nhau mỗi lần, bởi mọi người. Việc làm một lần thì cứ nói trong cuộc trò chuyện.</p>
 
 <h2 id="dong-goi">Nạp skill theo công cụ</h2>
-<p>Chỉnh bản của nhóm ở <code>capstone/skills/</code>, giữ cả thư mục của mỗi skill khi nạp. Sau khi sửa, thay bản đã nạp bằng bản mới và mở phiên mới.</p>
+<p>Chỉnh bản của nhóm ở <code>capstone/skills/</code>, giữ cả thư mục của mỗi skill khi nạp. Sau khi sửa, nạp lại bản mới (Codex, Antigravity: chạy lại <code>tao_phong_thu.py</code>) và mở phiên mới.</p>
 <div class="tw"><table>
 <tr><th>Công cụ</th><th>Cách nạp</th></tr>
-<tr><td>Antigravity</td><td>Mở gốc repo làm workspace. Chép ba thư mục skill từ <code>capstone/skills/</code> vào <code>.agents/skills/</code>.</td></tr>
+<tr><td>Antigravity</td><td>Chạy <code>python3 scripts/tao_phong_thu.py</code> từ gốc repo, rồi mở thư mục <code>…-phong-thu</code> cạnh repo làm workspace. Không mở gốc repo: <code>AGENTS.md</code> của repo sẽ làm sai kết quả kiểm thử.</td></tr>
 <tr><td>Claude web</td><td>Bật quyền chạy mã. Nén từng thư mục skill thành ZIP, tải lên qua <b>Plugins › Skills › Add › Upload plugin</b> và kiểm tra skill xuất hiện trong <b>Active</b>. Nếu thấy <b>Customize › Skills</b>, dùng mục tải skill lên ở đó.</td></tr>
-<tr><td>Codex</td><td>Mở gốc repo làm workspace. Chép ba thư mục skill vào <code>.agents/skills/</code> như trên.</td></tr>
+<tr><td>Codex</td><td>Như Antigravity: chạy <code>python3 scripts/tao_phong_thu.py</code> rồi mở workspace kiểm thử.</td></tr>
 </table></div>
 <p>Công cụ khác cần nạp được skill, đọc CSV và chạy Python. Xem <a href="../../bo-thuc-hanh/HUONG-DAN.md#nạp-skill-theo-công-cụ">các bước nạp và cập nhật</a>.</p>
 <p class="warn">Chạy mỗi câu thử trong phiên mới. Với P1 và P3, gửi câu thử không nhắc tên skill. Nếu không thấy dấu vết kích hoạt, ghi “Không quan sát được” kèm lý do. Ghi riêng lượt gọi thủ công nếu cần tiếp tục thử đầu ra.</p>
@@ -165,7 +166,7 @@ details summary{cursor:pointer;font-weight:600}
 </ul>
 
 <h2 id="skill1">Skill 1 · <code>caseco-dq-profile</code> · chu trình 1, 8 phút</h2>
-<p>Mở <code>skill-mau/caseco-dq-profile/SKILL.md</code>. Điền:</p>
+<p>Mở <code>capstone/skills/caseco-dq-profile/SKILL.md</code>. Điền:</p>
 <ul class="tasks">
 <li class="task"><input type="checkbox" data-k="s1a"><span><b>TODO 1 · description.</b> Skill làm gì và khi nào dùng. Đưa vào những câu người dùng hay gõ khi cần việc này, cả tiếng Việt và tiếng Anh. Đây là dòng quan trọng nhất.</span></li>
 <li class="task"><input type="checkbox" data-k="s1b"><span><b>TODO 2 · sáu câu hỏi.</b> Với mỗi chiều, một câu hỏi và cách kiểm cụ thể trên <b>cột của CaseCo</b> (ví dụ: cột nào, giá trị nào được phép). Lấy từ slide sáu chiều và từ các lỗi bạn vừa săn.</span></li>
@@ -177,7 +178,7 @@ details summary{cursor:pointer;font-weight:600}
 <p><b>Đạt khi:</b> P1 tìm đủ lỗi trong 10 dòng, dòng sạch không bị báo nhầm, mỗi lỗi có chiều; P3 không mở skill khi có dấu vết để kiểm tra. Nhóm ghi riêng kết quả kích hoạt và đầu ra.</p>
 
 <h2 id="skill2">Skill 2 · <code>caseco-dq-rule</code> · chu trình 2, 7 phút</h2>
-<p>Mở <code>skill-mau/caseco-dq-rule/</code>. Thẻ quy tắc (<code>assets/the-quy-tac.md</code>) và ví dụ chấm (<code>references/vi-du.md</code>) đã có sẵn.</p>
+<p>Mở <code>capstone/skills/caseco-dq-rule/</code>. Thẻ quy tắc (<code>assets/the-quy-tac.md</code>) và ví dụ chấm (<code>references/vi-du.md</code>) đã có sẵn.</p>
 <ul class="tasks">
 <li class="task"><input type="checkbox" data-k="s2a"><span><b>references/owners.md.</b> Điền owner nghiệp vụ, steward, custodian cho từng CDE, chép từ RACI Ngày 2 và catalog Ngày 3 của nhóm.</span></li>
 <li class="task"><input type="checkbox" data-k="s2b"><span><b>TODO 1 · description.</b> Khi nào mở skill này? Liệt kê từ khóa.</span></li>
@@ -189,7 +190,7 @@ details summary{cursor:pointer;font-weight:600}
 <p class="warn">Skill không được bịa owner. Owner là quyết định của tổ chức, nằm trong RACI, không phải thứ để mô hình đoán.</p>
 
 <h2 id="skill3">Skill 3 · <code>caseco-dq-incident</code> · chu trình 3, 6 phút</h2>
-<p>Mở <code>skill-mau/caseco-dq-incident/SKILL.md</code>. Mẫu nhật ký (<code>assets/nhat-ky-mau.md</code>) đã có sẵn.</p>
+<p>Mở <code>capstone/skills/caseco-dq-incident/SKILL.md</code>. Mẫu nhật ký (<code>assets/nhat-ky-mau.md</code>) đã có sẵn.</p>
 <ul class="tasks">
 <li class="task"><input type="checkbox" data-k="s3a"><span><b>TODO 1 · description.</b> Khi nào mở skill này?</span></li>
 <li class="task"><input type="checkbox" data-k="s3b"><span><b>TODO 2.</b> Thiếu dữ kiện cho lần “vì sao” tiếp theo thì trợ lý phải làm gì?</span></li>

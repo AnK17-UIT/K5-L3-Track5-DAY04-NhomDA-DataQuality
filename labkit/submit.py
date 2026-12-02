@@ -220,6 +220,12 @@ def _check_skill(folder: str, text: str, root: Path, warn: list[str]) -> bool:
     elif len(desc) > 1024:
         print(f"  [LỖI] {where}: description {len(desc)} ký tự, tối đa 1024")
         ok = False
+    else:
+        if len(desc) > 200:
+            warn.append(f"{where}: description {len(desc)} ký tự; Claude web có thể từ chối khi tải lên "
+                        "(giới hạn 200). Rút gọn nếu nhóm dùng Claude web")
+        if "<" in desc or ">" in desc:
+            warn.append(f"{where}: description có '<' hoặc '>'; Claude web không nhận thẻ XML trong description")
     body = text.split("---", 2)[-1]
     n_todo = len(re.findall(r"\bTODO\b", body))
     if n_todo:
@@ -266,6 +272,28 @@ def _check_owners(text: str) -> bool:
     return ok
 
 
+def kiem_thu_problem(case: str, res: str) -> str | None:
+    """Trả về lỗi của một ô Kết quả, hoặc None nếu ô hợp lệ.
+
+    Đạt/Trượt cần kèm lý do. Riêng P1/P3 (thử tự kích hoạt) được ghi
+    'Không quan sát được' kèm lý do, vì nhiều công cụ không hiện skill nào đã nạp.
+    Bộ chấm của coach dùng lại hàm này để hai bên không lệch nhau.
+    """
+    unobserved = re.match(r"(?i)^\s*không quan sát được\b", res)
+    if case in {"P1", "P3"} and unobserved:
+        if not _meaningful_text(res[unobserved.end():]):
+            return "thêm lý do sau 'Không quan sát được'"
+        return None
+    if not re.match(r"(?i)^\s*(đạt|trượt)\b", res):
+        statuses = "'Đạt' hoặc 'Trượt'"
+        if case in {"P1", "P3"}:
+            statuses += " hoặc 'Không quan sát được'"
+        return f"cột Kết quả ghi {statuses} kèm lý do"
+    if len(res.split()) < 3:
+        return "thêm một dòng lý do sau Đạt/Trượt"
+    return None
+
+
 def _check_kiem_thu(text: str) -> bool:
     ok, n = True, 0
     for head, rows in _tables(text):
@@ -274,20 +302,9 @@ def _check_kiem_thu(text: str) -> bool:
         for r in rows:
             n += 1
             case = r.get("#", "?")
-            res = r.get("Kết quả", "")
-            unobserved = re.match(r"(?i)^\s*không quan sát được\b", res)
-            if case in {"P1", "P3"} and unobserved:
-                if not _meaningful_text(res[unobserved.end():]):
-                    print(f"  [THIẾU] kiểm thử {case}: thêm lý do sau 'Không quan sát được'")
-                    ok = False
-            elif not re.match(r"(?i)^\s*(đạt|trượt)\b", res):
-                statuses = "'Đạt' hoặc 'Trượt'"
-                if case in {"P1", "P3"}:
-                    statuses += " hoặc 'Không quan sát được'"
-                print(f"  [THIẾU] kiểm thử {case}: cột Kết quả ghi {statuses} kèm lý do")
-                ok = False
-            elif len(res.split()) < 3:
-                print(f"  [THIẾU] kiểm thử {case}: thêm một dòng lý do sau Đạt/Trượt")
+            problem = kiem_thu_problem(case, r.get("Kết quả", ""))
+            if problem:
+                print(f"  [THIẾU] kiểm thử {case}: {problem}")
                 ok = False
     if n < 11:
         print(f"  [LỖI] kiem-thu.md: phải giữ đủ 11 câu thử P1–P4, R1–R4, I1–I3 (đang có {n})")

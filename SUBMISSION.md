@@ -15,7 +15,7 @@ Các mốc dưới đây theo lịch lớp, giờ Việt Nam (UTC+7).
 2. Clone **fork của nhóm** về máy và chạy `python3 check_setup.py` (chỉ cần Python 3.9 trở lên, không cài thư viện).
 3. Trong giờ, sửa skill **trong repo** (`capstone/skills/`), rồi [nạp vào công cụ nhóm chọn](bo-thuc-hanh/HUONG-DAN.md#nạp-skill-theo-công-cụ). Bản trong `capstone/skills/` là bản được chấm. Sau mỗi lần sửa, nạp lại bản mới để kiểm thử.
 4. Điền [mẫu phân công](TEAM.md), chỉ dùng tên GitHub.
-5. Làm theo [checklist đúng mốc](#kiểm-tra-trước-khi-nộp). Commit và đẩy lên nhánh `main` của fork, rồi mở fork trên GitHub để kiểm tra đủ tệp và đúng nội dung mới nhất. Không commit ZIP hoặc bản sao phục vụ nạp skill trong `.agents/skills/`.
+5. Làm theo [checklist đúng mốc](#kiểm-tra-trước-khi-nộp). Commit và đẩy lên nhánh `main` của fork, rồi mở fork trên GitHub để kiểm tra đủ tệp và đúng nội dung mới nhất. Không commit ZIP. Workspace kiểm thử `…-phong-thu` nằm ngoài repo, không cần nộp.
 
 | File | Mốc | Nội dung |
 |---|---|---|
