@@ -35,7 +35,7 @@ Lệnh in `Sẵn sàng nộp` nghĩa là đủ hình thức. Coach sẽ chạy `
 3. **Chi phí 1-10-100.** Ước ba con số cho một lỗi cụ thể của CDE: chặn ở nguồn tốn bao nhiêu, sửa sau khi đã vào kho tốn bao nhiêu, để lọt tới quyết định tốn bao nhiêu. Ghi giả định (số giờ công, số người bị ảnh hưởng, giá trị quyết định). Con số ước lượng có giả định rõ tốt hơn con số chính xác không có căn cứ.
 4. **Liên hệ buổi học.** Một chi tiết từ ca PHE 2020, dữ liệu tuần 48 hoặc Lab 4, và vì sao trường hợp của bạn giống hoặc khác.
 
-**Giới hạn:** tối đa 400 chữ, làm một mình. Có thể dùng Claude để soát câu chữ; ghi một dòng cuối bài nếu có dùng.
+**Giới hạn:** tối đa 400 chữ, làm một mình. Có thể dùng trợ lý AI để soát câu chữ; ghi một dòng cuối bài nếu có dùng.
 
 **Không đưa vào bài:** tên khách hàng, mã nhân viên, số liệu kinh doanh thật hay bất cứ thông tin nào nơi làm việc coi là mật. Đổi tên hệ thống, làm tròn hoặc dùng tỷ lệ thay cho số tuyệt đối.
 

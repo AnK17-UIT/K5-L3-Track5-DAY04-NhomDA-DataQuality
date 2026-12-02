@@ -1,6 +1,6 @@
 # Handout 10 · Quy tắc SQL, SLA, lineage cấp cột và hợp đồng chất lượng
 
-Dùng cho bài nhóm trước buổi Ngày 5. Trong giờ, nhóm đã viết thẻ quy tắc bằng lời và dạy Claude chấm thẻ. Bài này biến thẻ thành thứ **máy chạy được**, gắn mỗi quy tắc với một hành động và một hạn xử lý, rồi lần xem lỗi chảy tới đâu trong pipeline.
+Dùng cho bài nhóm trước buổi Ngày 5. Trong giờ, nhóm đã viết thẻ quy tắc bằng lời và dạy trợ lý AI chấm thẻ. Bài này biến thẻ thành thứ **máy chạy được**, gắn mỗi quy tắc với một hành động và một hạn xử lý, rồi lần xem lỗi chảy tới đâu trong pipeline.
 
 Tự kiểm bằng `python3 -m labkit --ngay-5`. Lệnh này chỉ soát hình thức. Coach chạy quy tắc của nhóm trên **một tuần dữ liệu khác** mà nhóm không được xem.
 

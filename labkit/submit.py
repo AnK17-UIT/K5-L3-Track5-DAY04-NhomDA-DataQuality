@@ -12,6 +12,7 @@ SQL chạy được, cạnh lineage dùng cột có thật...). Đúng sai về 
 from __future__ import annotations
 
 import csv
+import html
 import io
 import re
 from pathlib import Path
@@ -60,7 +61,7 @@ SCORE_CRITERIA = {"Ba skill": 20, "Hồ sơ tuần 48": 40, "Ranh giới": 20, "
 
 _PATH = re.compile(r"\]\(([^)]+)\)|\x60([^\x60]+)\x60|(?<!\S)([\w./-]+\.\w+)")
 _UNIT_START = re.compile(r"(?i)^(phòng|khối|nhóm|đội|bộ phận|ban|trung tâm|công ty|team)\b")
-_NAME = re.compile(r"^[a-z0-9-]{1,64}$")
+_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 _COL = re.compile(r"^`?([a-z_][a-z0-9_]*)\.([a-z_][a-z0-9_]*)`?$")
 
 
@@ -76,6 +77,20 @@ _PLACEHOLDER = re.compile(r"<[^<>\d]{1,40}>")
 def _placeholder(v: str) -> bool:
     """Còn chỗ mẫu kiểu ``<tên sự cố>``. Dấu so sánh như ``giá < 1000`` không tính."""
     return bool(_PLACEHOLDER.search(v))
+
+
+def _meaningful_text(value: str) -> bool:
+    """Ô có nội dung đọc được và đã điền, thay vì chỉ có định dạng hay chỗ mẫu."""
+    visible = html.unescape(value)
+    visible = re.sub(r"!?\[([^]]*)\]\([^)]*\)", r"\1", visible).strip()
+    text = visible.strip("*_`~:.,–—-[]() ").casefold()
+    return (
+        any(c.isalpha() for c in text)
+        and not re.search(r"<[^<>]*>|\{\{[^{}]*\}\}", text)
+        and not re.fullmatch(r"\{[^{}]*\}", text)
+        and not re.search(r"\b(?:todo|tbd|fixme)\b", text.replace("_", " "))
+        and text not in {"n/a", "na", "none", "null", "chưa điền", "điền sau", "tên công cụ", "lý do"}
+    )
 
 
 def _cells(line: str) -> list[str]:
@@ -192,22 +207,25 @@ def _check_skill(folder: str, text: str, root: Path, warn: list[str]) -> bool:
         print(f"  [LỖI] {where}: SKILL.md phải mở đầu bằng khối '---' có name và description")
         return False
     name, desc = fm.get("name", ""), fm.get("description", "")
-    if not _NAME.match(name):
-        print(f"  [LỖI] {where}: name '{name}' chỉ gồm chữ thường, số, gạch ngang, tối đa 64 ký tự")
+    if len(name) > 64 or not _NAME.fullmatch(name):
+        print(f"  [LỖI] {where}: name '{name}' dùng 1–64 chữ thường ASCII, số hoặc gạch ngang; "
+              "gạch ngang không đứng đầu, cuối hoặc liền nhau")
         ok = False
     elif name != folder:
         print(f"  [LỖI] {where}: name '{name}' phải trùng tên thư mục '{folder}'")
         ok = False
-    if re.search(r"(?i)anthropic|claude", name) or "<" in name + desc:
-        print(f"  [LỖI] {where}: name không chứa 'anthropic', 'claude'; name và description không chứa thẻ XML")
-        ok = False
     if _blank(desc) or "TODO" in desc:
         print(f"  [THIẾU] {where}: description còn TODO hoặc trống")
         ok = False
-    elif len(desc) > 200:
-        # claude.ai từ chối file ZIP khi description quá 200 ký tự (API cho tới 1024, nhưng lớp tải lên claude.ai).
-        print(f"  [LỖI] {where}: description {len(desc)} ký tự, claude.ai chỉ nhận tối đa 200 khi tải skill lên")
+    elif len(desc) > 1024:
+        print(f"  [LỖI] {where}: description {len(desc)} ký tự, tối đa 1024")
         ok = False
+    else:
+        if len(desc) > 200:
+            warn.append(f"{where}: description {len(desc)} ký tự; Claude web có thể từ chối khi tải lên "
+                        "(giới hạn 200). Rút gọn nếu nhóm dùng Claude web")
+        if "<" in desc or ">" in desc:
+            warn.append(f"{where}: description có '<' hoặc '>'; Claude web không nhận thẻ XML trong description")
     body = text.split("---", 2)[-1]
     n_todo = len(re.findall(r"\bTODO\b", body))
     if n_todo:
@@ -254,6 +272,28 @@ def _check_owners(text: str) -> bool:
     return ok
 
 
+def kiem_thu_problem(case: str, res: str) -> str | None:
+    """Trả về lỗi của một ô Kết quả, hoặc None nếu ô hợp lệ.
+
+    Đạt/Trượt cần kèm lý do. Riêng P1/P3 (thử tự kích hoạt) được ghi
+    'Không quan sát được' kèm lý do, vì nhiều công cụ không hiện skill nào đã nạp.
+    Bộ chấm của coach dùng lại hàm này để hai bên không lệch nhau.
+    """
+    unobserved = re.match(r"(?i)^\s*không quan sát được\b", res)
+    if case in {"P1", "P3"} and unobserved:
+        if not _meaningful_text(res[unobserved.end():]):
+            return "thêm lý do sau 'Không quan sát được'"
+        return None
+    if not re.match(r"(?i)^\s*(đạt|trượt)\b", res):
+        statuses = "'Đạt' hoặc 'Trượt'"
+        if case in {"P1", "P3"}:
+            statuses += " hoặc 'Không quan sát được'"
+        return f"cột Kết quả ghi {statuses} kèm lý do"
+    if len(res.split()) < 3:
+        return "thêm một dòng lý do sau Đạt/Trượt"
+    return None
+
+
 def _check_kiem_thu(text: str) -> bool:
     ok, n = True, 0
     for head, rows in _tables(text):
@@ -261,12 +301,10 @@ def _check_kiem_thu(text: str) -> bool:
             continue
         for r in rows:
             n += 1
-            res = r.get("Kết quả", "")
-            if not re.match(r"(?i)^\s*(đạt|trượt)\b", res):
-                print(f"  [THIẾU] kiểm thử {r.get('#', '?')}: cột Kết quả ghi 'Đạt' hoặc 'Trượt' kèm lý do")
-                ok = False
-            elif len(res.split()) < 3:
-                print(f"  [THIẾU] kiểm thử {r.get('#', '?')}: thêm một dòng lý do sau Đạt/Trượt")
+            case = r.get("#", "?")
+            problem = kiem_thu_problem(case, r.get("Kết quả", ""))
+            if problem:
+                print(f"  [THIẾU] kiểm thử {case}: {problem}")
                 ok = False
     if n < 11:
         print(f"  [LỖI] kiem-thu.md: phải giữ đủ 11 câu thử P1–P4, R1–R4, I1–I3 (đang có {n})")
@@ -433,8 +471,8 @@ def _check_cards(cards: dict[str, dict[str, str]], owners: dict[str, str], ngay5
         if c.get("Khi trượt") and not re.search(r"mức\s*[123]", c["Khi trượt"], re.I):
             print(f"  [LỖI] {where}: 'Khi trượt' ghi mức sự cố 1, 2 hoặc 3")
             ok = False
-        if c.get("_nguon", "").lower() not in {"claude", "nhóm", "claude, nhóm sửa"}:
-            print(f"  [THIẾU] {where}: **Nguồn:** ghi Claude, Nhóm hoặc 'Claude, nhóm sửa'")
+        if not _meaningful_text(c.get("_nguon", "")):
+            print(f"  [THIẾU] {where}: **Nguồn:** ghi tên công cụ thực tế hoặc Nhóm nếu nhóm tự viết")
             ok = False
         if ngay5 and c.get("_hanh_dong", "").lower() not in {"chặn", "cảnh báo", "cách ly"}:
             print(f"  [THIẾU] {where}: **Hành động khi trượt:** ghi chặn, cảnh báo hoặc cách ly")

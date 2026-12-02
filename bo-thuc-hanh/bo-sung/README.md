@@ -6,4 +6,4 @@
 
     Nếu có file CSV, chạy `python3 scripts/profile.py <chuyen_di.csv> --thanh-toan <thanh_toan.csv> --ngay-trich "2026-11-30 06:00"`, đừng đếm bằng mắt.
 
-So kết quả trước và sau khi có script: số lỗi bắt được, số báo động giả, và kết quả có giống nhau giữa hai lần chạy không.
+Trong lệnh, dùng đường dẫn đúng đến script trong thư mục skill đã nạp và thay hai tên CSV bằng đường dẫn tệp trong workspace hoặc tệp đã đính kèm. Nạp lại thư mục skill sau khi sửa. Lưu đầu ra gốc của hai lượt rồi đối chiếu bảng chi tiết theo [mẫu Lab 4](../../ngay-04/lab-4-skill-off.md).

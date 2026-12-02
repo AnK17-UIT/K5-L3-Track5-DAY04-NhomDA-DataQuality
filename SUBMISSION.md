@@ -13,18 +13,18 @@ Các mốc dưới đây theo lịch lớp, giờ Việt Nam (UTC+7).
 
 1. Một người trong nhóm bấm **Fork** trên GitHub rồi thêm các thành viên còn lại làm collaborator của fork (Settings → Collaborators). Đặt tên fork theo mẫu `K5-L3-Track5-DAY04-TenNhom-DataQuality`, ví dụ `K5-L3-Track5-DAY04-NhomSaoMai-DataQuality`. Tên nhóm viết liền, không dấu, không khoảng trắng. [Quy ước chung về repo và bài nộp](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit).
 2. Clone **fork của nhóm** về máy và chạy `python3 check_setup.py` (chỉ cần Python 3.9 trở lên, không cài thư viện).
-3. Trong giờ, sửa skill **trong repo** (`capstone/skills/`), rồi nén thư mục và tải lên claude.ai. Bản trong repo là bản được chấm; nếu sửa trên claude.ai, chép lại vào repo.
+3. Trong giờ, sửa skill **trong repo** (`capstone/skills/`), rồi [nạp vào công cụ nhóm chọn](bo-thuc-hanh/HUONG-DAN.md#nạp-skill-theo-công-cụ). Bản trong `capstone/skills/` là bản được chấm. Sau mỗi lần sửa, nạp lại bản mới để kiểm thử.
 4. Điền [mẫu phân công](TEAM.md), chỉ dùng tên GitHub.
-5. Làm theo [checklist đúng mốc](#kiểm-tra-trước-khi-nộp). Commit và đẩy lên nhánh `main` của fork, rồi mở fork trên GitHub để kiểm tra đủ tệp và đúng nội dung mới nhất. Không commit file ZIP.
+5. Làm theo [checklist đúng mốc](#kiểm-tra-trước-khi-nộp). Commit và đẩy lên nhánh `main` của fork, rồi mở fork trên GitHub để kiểm tra đủ tệp và đúng nội dung mới nhất. Không commit ZIP. Workspace kiểm thử `…-phong-thu` nằm ngoài repo, không cần nộp.
 
 | File | Mốc | Nội dung |
 |---|---|---|
 | `capstone/skills/caseco-dq-profile/SKILL.md` (+ `scripts/profile.py` từ chặng 2) | Cuối buổi | Skill hồ sơ: bảng sáu câu hỏi, không tự sửa dữ liệu |
 | `capstone/skills/caseco-dq-rule/SKILL.md`, `references/owners.md` | Cuối buổi | Skill quy tắc: bảng kiểm 6 mục; owner, steward, custodian của 5 CDE |
 | `capstone/skills/caseco-dq-incident/SKILL.md` | Cuối buổi | Skill sự cố: 3 mức độ có SLA khoanh vùng là số giờ |
-| `capstone/skills/kiem-thu.md` | Cuối buổi | 11 bài kiểm thử, mỗi bài Đạt hoặc Trượt kèm lý do |
+| `capstone/skills/kiem-thu.md` | Cuối buổi | 11 bài kiểm thử, ghi kết quả kèm bằng chứng. Với P1/P3, ghi rõ nếu không quan sát được việc kích hoạt |
 | `ngay-04/san-loi-10-dong.md` | Cuối buổi | 10 dòng, mỗi dòng Lỗi/Nghi vấn/Sạch, chiều, bằng chứng |
-| `ngay-04/lab-4-skill-off.md` | Cuối buổi | 4 lần chạy có số, mã sự cố, phiếu red-team, sửa đổi, kết luận |
+| `ngay-04/lab-4-skill-off.md` | Cuối buổi | 4 lần chạy có số và bằng chứng, thông tin công cụ, mã sự cố, phiếu red-team, sửa đổi, kết luận |
 | `ngay-04/nhat-ky-su-co.md` | Cuối buổi | Ít nhất một sự cố đủ trường, 5 lần "vì sao" có dẫn dữ kiện |
 | `capstone/chat-luong/quy-tac-cde.md` | Cuối buổi: ≥2 thẻ cho mỗi CDE. Ngày 5: ≥12 thẻ | Thẻ quy tắc: chiều, ngưỡng số, owner, khi trượt, nguồn |
 | `capstone/chat-luong/dq_rules.sql` | Ngày 5 | Mỗi thẻ một câu SELECT cùng mã, theo [quy ước SQL](docs/handouts/10-lineage-va-quy-tac-sql.md#1-viết-quy-tắc-thành-sql) |
@@ -37,10 +37,10 @@ Các mốc dưới đây theo lịch lớp, giờ Việt Nam (UTC+7).
 
 **Cuối buổi**
 
-- Ba thư mục skill có `SKILL.md` không còn `TODO`; `name` trùng tên thư mục; `description` tối đa 200 ký tự và nói khi nào dùng.
-- `scripts/profile.py` đã chép vào skill hồ sơ và SKILL.md có dòng bảo Claude chạy nó.
-- Lab 4: bốn dòng kết quả là con số; mã sự cố có trong nhật ký; ít nhất ba dòng red-team; ít nhất một sửa đổi; dòng Kết luận.
-- Thẻ quy tắc: mỗi CDE ít nhất hai thẻ, owner chép đúng chữ từ `owners.md`.
+- Ba thư mục skill có `SKILL.md` không còn `TODO`; `name` trùng tên thư mục; `description` tối đa 1.024 ký tự theo Agent Skills và nói khi nào dùng. Công cụ được chọn có thể yêu cầu mô tả ngắn hơn khi nạp.
+- `scripts/profile.py` đã chép vào skill hồ sơ và SKILL.md có dòng hướng dẫn trợ lý chạy nó.
+- Lab 4: bốn dòng kết quả có số, phiên chạy, cách gọi skill và bằng chứng; mã sự cố có trong nhật ký; ít nhất ba dòng red-team; ít nhất một sửa đổi; dòng Kết luận.
+- Thẻ quy tắc: mỗi CDE ít nhất hai thẻ, owner chép đúng chữ từ `owners.md`. Ghi nguồn là `Nhóm` hoặc tên công cụ và phần nhóm chỉnh, nếu có.
 - Chạy tự kiểm từ gốc repo:
 
 ```bash

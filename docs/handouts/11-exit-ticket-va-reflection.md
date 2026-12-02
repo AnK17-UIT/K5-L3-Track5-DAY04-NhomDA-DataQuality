@@ -35,7 +35,7 @@ Họ tên: ........................   Nhóm: ..........   Ngày: ....../....../2
 
 Ghi vào sổ riêng hoặc ghi chú cá nhân. Không đẩy lên repo nhóm.
 
-1. Trong Lab 4, lần chạy nào khiến bạn bất ngờ nhất? Bạn đã đoán sai điều gì về cách Claude làm theo hướng dẫn?
+1. Trong Lab 4, lần chạy nào khiến bạn bất ngờ nhất? Bạn đã đoán sai điều gì về cách trợ lý AI làm theo hướng dẫn?
 2. Một quy tắc nhóm viết ra mà bạn chưa chắc là đúng. Bạn sẽ kiểm nó bằng cách nào?
 3. Ở nơi làm việc (hoặc một ứng dụng bạn hay dùng), dữ liệu nào bạn tin mà chưa từng có ai đo chất lượng?
 4. Phần nào trong buổi bạn muốn giảng viên giải thích lại ở Ngày 5?

@@ -49,7 +49,7 @@ def main() -> int:
         print(r.stdout[-2000:] + r.stderr[-2000:])
         return 1
     print("Sẵn sàng. Mở docs/lab/huong-dan-hoc-vien-ngay-4.html trong trình duyệt khi vào lab.")
-    print("Cần tài khoản claude.ai có bật Code execution và Skills (Settings → Capabilities).")
+    print("Chọn công cụ và thử đọc CSV, chạy Python theo bo-thuc-hanh/HUONG-DAN.md.")
     return 0
 
 
