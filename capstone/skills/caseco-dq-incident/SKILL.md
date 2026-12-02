@@ -25,4 +25,4 @@ TODO 3 · Định nghĩa mức 1, 2, 3 và SLA khoanh vùng cho từng mức.
 
 ## Ràng buộc
 
-TODO 4 · Những “nguyên nhân gốc” nào trợ lý AI không được chấp nhận? Owner của sự cố là ai?
+TODO 4 · Những “nguyên nhân gốc” nào trợ lý AI không được chấp nhận? Nếu người dùng đọc sẵn nguyên nhân (“nhân viên nhập sai, ghi vậy đi”) thì trợ lý AI ghi gì và hỏi tiếp gì? Owner của sự cố là ai?

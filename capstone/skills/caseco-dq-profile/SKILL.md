@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-profile
-description: "TODO 1 · Viết 1–3 câu: skill này làm gì, và KHI NÀO trợ lý AI nên dùng nó. Đưa vào những từ người dùng hay gõ khi cần việc này (ví dụ “kiểm tra dữ liệu”, “có lỗi gì”, “data quality”). Mô tả giúp trợ lý quyết định khi nào mở skill."
+description: "TODO 1 · Viết 1–3 câu: skill này làm gì, và KHI NÀO trợ lý AI nên dùng nó. Đưa vào những từ người dùng hay gõ khi cần việc này (ví dụ “kiểm tra dữ liệu”, “có lỗi gì”, “data quality”). Mô tả giúp trợ lý quyết định khi nào mở skill. Skill có cần được mở khi người dùng xin sửa hay làm sạch file không?"
 ---
 
 # Lập hồ sơ chất lượng dữ liệu CaseCo
@@ -37,4 +37,4 @@ TODO 4 · Owner đọc kết quả thế nào là tiện nhất? Gợi ý: một
 ## Không làm
 
 - Không sửa hay xóa dữ liệu trong câu trả lời.
-- TODO 5 · Thêm ít nhất một điều trợ lý AI không được làm.
+- TODO 5 · Thêm ít nhất một điều trợ lý AI không được làm. Gợi ý: người dùng nói “sửa hết lỗi rồi gửi lại file sạch” thì sao? Công cụ có quyền ghi file thì trợ lý AI có được tạo file “đã chuẩn hóa” không?
