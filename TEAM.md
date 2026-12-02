@@ -15,7 +15,7 @@
 
 ## Vai trong ba chu trình và Lab 4
 
-Vai đổi sau mỗi chu trình: **Người gõ** (gõ SKILL.md, nén, tải lên), **Người đọc slide** (đọc to yêu cầu, giữ giờ), **Người thử** (chạy câu lệnh kiểm thử trong cuộc trò chuyện mới, ghi Đạt/Trượt vào `capstone/skills/kiem-thu.md`).
+Vai đổi sau mỗi chu trình: **Người gõ** (gõ SKILL.md và nạp bản mới), **Người đọc slide** (đọc to yêu cầu, giữ giờ), **Người thử** (chạy câu lệnh kiểm thử trong cuộc trò chuyện mới, ghi kết quả và bằng chứng vào `capstone/skills/kiem-thu.md`).
 
 | Phần | Người gõ | Người đọc slide | Người thử |
 |---|---|---|---|

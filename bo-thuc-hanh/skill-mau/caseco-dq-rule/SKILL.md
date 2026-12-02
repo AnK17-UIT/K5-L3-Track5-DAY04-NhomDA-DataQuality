@@ -11,8 +11,8 @@ Một quy tắc = chiều + CDE + ngưỡng + owner.
 
 1. Hỏi, nếu chưa rõ: quy tắc phục vụ quyết định nào, và CDE nào.
 2. Điền thẻ quy tắc theo `assets/the-quy-tac.md`, đủ bảy trường.
-3. Owner: tra `references/owners.md`. TODO 2 · Nếu CDE không có trong bảng thì Claude làm gì?
-4. Ngưỡng: TODO 3 · Claude được tự quyết ngưỡng không? Ghi thế nào?
+3. Owner: tra `references/owners.md`. TODO 2 · Nếu CDE không có trong bảng thì trợ lý AI làm gì?
+4. Ngưỡng: TODO 3 · Trợ lý AI được tự quyết ngưỡng không? Ghi thế nào?
 5. Viết truy vấn SQLite để đo trên bảng `chuyen_di` và `thanh_toan`.
 
 ## Khi người dùng đưa một quy tắc để chấm

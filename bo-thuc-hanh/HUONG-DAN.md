@@ -1,6 +1,6 @@
-# Ngày 4 · Bộ thực hành skill Claude cho chất lượng dữ liệu
+# Ngày 4 · Bộ thực hành Agent Skills cho chất lượng dữ liệu
 
-Hôm nay mỗi nhóm dạy Claude ba việc của người làm chất lượng dữ liệu, bằng ba skill:
+Hôm nay mỗi nhóm dạy trợ lý AI ba việc của người làm chất lượng dữ liệu, bằng ba skill:
 
 | Skill | Xây ở | Việc |
 |---|---|---|
@@ -22,28 +22,29 @@ Dữ liệu nằm ở thư mục `du-lieu/` tại gốc repo (không nằm trong
 
 ## Chuẩn bị máy (làm trước giờ học)
 
-1. Đăng nhập claude.ai. Skills có ở các gói Free, Pro, Max, Team và Enterprise.
-2. Bật **Code execution and file creation** trong Settings › Capabilities (giao diện mới gọi là “Create and edit files”). Skills cần tính năng này. Với gói Team hoặc Enterprise, owner của tổ chức phải bật trước.
-3. Mở **Customize › Skills** và tìm được nút tải skill lên.
+1. Mở bản clone của fork nhóm và chạy `python3 check_setup.py` từ gốc repo. Kiểm tra này chạy Python và SQLite trên máy.
+2. Chọn một công cụ theo bảng bên dưới. Trong phiên mới của công cụ đó, cho trợ lý đọc tiêu đề cột của `du-lieu/chuyen_di_10_dong.csv` và chạy Python để in phiên bản. Kiểm tra kết quả của cả hai thao tác. Trên Claude web, đính kèm CSV. Trong workspace, chỉ đường dẫn tệp.
+3. Nếu nhóm chưa có quyền truy cập hoặc tính năng chạy mã, dùng chung một máy đã chuẩn bị trong nhóm hoặc nhờ coach bố trí máy. Dán nội dung skill vào chat để luyện hướng dẫn là cách dự phòng khi chuẩn bị, còn P1/P3 cần thử nạp skill thật.
 
-Không có tài khoản: ngồi cùng một bạn có tài khoản, hoặc dán nội dung SKILL.md vào đầu cuộc trò chuyện để thử. Cách dán chỉ để luyện viết hướng dẫn; nó không thử được việc Claude tự chọn skill theo `description`.
+## Nạp skill theo công cụ
 
-## Đóng gói và tải lên
+Sửa bản được chấm trong `capstone/skills/`. Tên thư mục trùng `name` trong `SKILL.md`, tối đa 64 ký tự, chỉ dùng chữ thường, số và dấu gạch ngang đơn giữa các phần tên. Viết `description` trên một dòng, nói skill làm gì và khi nào dùng. Đặc tả chung cho phép tối đa 1.024 ký tự. Mô tả ngắn giúp công cụ chọn đúng skill. Nạp cả thư mục, gồm các file trong `scripts/`, `references/` và `assets/` nếu có.
 
-1. Tên thư mục phải trùng trường `name` trong SKILL.md. `name` chỉ gồm chữ thường, số và dấu gạch ngang, tối đa 64 ký tự.
-2. `description` tối đa 200 ký tự: claude.ai từ chối file ZIP nếu dài hơn, và `labkit` báo lỗi trước. Claude chỉ đọc dòng này để quyết định có mở skill hay không, nên hãy viết rõ khi nào dùng.
-3. Nén **cả thư mục**, không nén các file bên trong:
+| Công cụ | Nạp cùng thư mục skill |
+|---|---|
+| Antigravity | Mở gốc repo làm workspace. Chép ba thư mục `caseco-dq-…` từ `capstone/skills/` vào `.agents/skills/` ở gốc repo. Kiểm tra có `.agents/skills/caseco-dq-profile/SKILL.md`. [Tài liệu Antigravity](https://antigravity.google/docs/skills). |
+| Claude web | Bật quyền chạy mã theo cài đặt của tài khoản. Nén **từng thư mục skill** thành ZIP sao cho đường dẫn trong gói bắt đầu bằng tên thư mục skill. Trong giao diện mới, vào **Plugins › Skills › Add › Upload plugin**, chọn ZIP rồi kiểm tra skill xuất hiện trong danh sách **Active**. Nếu giao diện có **Customize › Skills**, dùng mục tải skill lên ở đó. Nếu trình tải yêu cầu mô tả ngắn hơn, rút gọn `description` trong bản của nhóm rồi đóng gói lại. [Tài liệu Claude web](https://support.claude.com/en/articles/12512180-use-skills-in-claude). |
+| Codex | Mở gốc repo làm workspace. Chép ba thư mục `caseco-dq-…` từ `capstone/skills/` vào `.agents/skills/` như trên. [Tài liệu Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills). |
 
-       zip -r caseco-dq-profile.zip caseco-dq-profile/
-       unzip -l caseco-dq-profile.zip     # mọi dòng phải bắt đầu bằng caseco-dq-profile/
+Công cụ khác cũng dùng được nếu có thể nạp Agent Skills, đọc CSV và chạy Python. Khi sửa bản trong `capstone/skills/`, thay bản đã nạp hoặc bản sao bằng thư mục mới, rồi mở phiên mới. Trên Claude web, chọn **Replace** nếu trình tải hỏi có thay bản cùng tên hay không. Trên macOS/Linux, nếu cần đóng ZIP cho Claude web, chạy `zip -r caseco-dq-profile.zip caseco-dq-profile/` từ thư mục `capstone/skills/`. Trên Windows, chọn cả thư mục skill rồi dùng chức năng nén của File Explorer.
 
-   Trên Windows: chuột phải vào thư mục › Send to › Compressed (zipped) folder.
-4. Customize › Skills › tải ZIP lên › bật skill.
-5. Mở **cuộc trò chuyện mới**, đính kèm file CSV, gõ một câu lệnh trong `kiem-thu.md`. Xem các bước Claude làm để chắc skill đã được mở.
+## Kiểm thử
+
+Chạy mỗi câu trong một phiên mới. Với P1 và P3, để trợ lý tự chọn skill bằng cách gửi đúng câu thử mà không nhắc tên skill. Ghi bằng chứng theo [phiếu kiểm thử](../capstone/skills/kiem-thu.md). Nếu giao diện không hiện dấu vết, ghi `Không quan sát được` kèm lý do. Có thể gọi skill thủ công ở một phiên khác để kiểm đầu ra, rồi ghi riêng lượt đó. Trong Lab 4, giữ cùng công cụ, model nếu biết, prompt và CSV khi so sánh trước và sau khi thêm script.
 
 ## Quy tắc an toàn cho skill
 
 - Không đưa dữ liệu thật, dữ liệu cá nhân, mật khẩu hay khóa API vào skill. Ai nhận skill cũng nhận đủ các file trong đó.
 - Đọc kỹ skill của người khác trước khi bật: skill có thể chứa lệnh hoặc script.
 
-Nguồn: support.claude.com “Use skills in Claude”, claude.com/docs/skills/how-to.
+Định dạng theo [đặc tả Agent Skills](https://agentskills.io/specification).

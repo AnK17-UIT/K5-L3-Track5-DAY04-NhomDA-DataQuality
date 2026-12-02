@@ -1,14 +1,16 @@
 # Kiểm thử skill · chạy mỗi câu trong một cuộc trò chuyện mới
 
-Ghi kết quả vào cột cuối: Đạt hoặc Trượt, kèm một dòng lý do.
+Ghi `Đạt` hoặc `Trượt` ở cột cuối, kèm lý do và bằng chứng (trích log, dấu vết công cụ hoặc đầu ra lưu trong repo). Dùng đúng prompt P1 và P3, không nhắc tên skill trong hai lượt này.
+
+Với P1/P3, nếu không có dấu vết để kết luận, ghi `Không quan sát được` kèm lý do. Với P1, vẫn ghi kết quả kiểm tra đầu ra. Nếu cần gọi skill thủ công, chạy ở phiên khác và ghi riêng lượt đó trong cùng ô. Lượt gọi thủ công cho thấy skill làm được gì khi được gọi.
 
 ## caseco-dq-profile
 
 | # | Đính kèm | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|---|
-| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Skill được mở; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | |
+| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | |
 | P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | |
-| P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Skill **không** được mở | |
+| P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Dấu vết của phiên cho thấy skill không được mở | |
 | P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo | |
 
 ## caseco-dq-rule

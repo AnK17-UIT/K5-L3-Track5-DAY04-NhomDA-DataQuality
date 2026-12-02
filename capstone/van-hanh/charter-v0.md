@@ -33,7 +33,7 @@ Chép bảng RACI nhóm làm ở Ngày 2 vào đây ở Ngày 12.
 > - Lineage cột và thay đổi nguồn nguy hiểm nhất: <link capstone/chat-luong/lineage-cot.md>
 > - Hợp đồng với bên cung cấp: số ngày báo trước khi đổi kiểu hoặc đơn vị: <...>
 > - Chi phí một lỗi theo quy tắc 1-10-100 (phòng ngừa, sửa, để lọt): <một ví dụ của CaseCo>
-> - Kết quả do Claude nháp được duyệt thế nào (skill caseco-dq-rule, caseco-dq-incident): <...>
+> - Kết quả do trợ lý AI nháp được duyệt thế nào (skill caseco-dq-rule, caseco-dq-incident): <...>
 > - Nhịp rà quy tắc và ngưỡng: <...>
 
 ## Bảo vệ dữ liệu cá nhân
