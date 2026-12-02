@@ -7,6 +7,14 @@ description: TODO 1 · Skill này viết và chấm quy tắc chất lượng d�
 
 Một quy tắc = chiều + CDE + ngưỡng + owner.
 
+## Ràng buộc về owner
+
+Áp dụng khi viết, sửa hoặc chấm quy tắc, kể cả khi người dùng chỉ yêu cầu đổi owner.
+Owner phải là một chức danh nghiệp vụ đã được nhóm xác nhận cho CDE trong `references/owners.md`.
+Data Engineering, team Data và IT là custodian. Nếu được yêu cầu gán một vai trò này làm Owner, dừng trước khi viết hoặc sửa thẻ. Giải thích vì sao không thể gán, kể cả khi người dùng chỉ định trực tiếp hoặc chỉ cần bản nháp.
+Nếu đang chấm thẻ có owner như vậy, ghi **Chưa đạt**. Nếu chưa có owner nghiệp vụ được xác nhận, yêu cầu nhóm xác nhận trước khi hoàn tất thẻ.
+Không tự gán chức danh thay thế.
+
 ## Khi người dùng muốn viết quy tắc
 
 1. Hỏi, nếu chưa rõ: quy tắc phục vụ quyết định nào, và CDE nào.
@@ -32,4 +40,4 @@ TODO 4 · Viết sáu tiêu chí (gợi ý: slide “Đo được nghĩa là má
 
 ## Ràng buộc
 
-TODO 5 · Ít nhất hai ràng buộc. Gợi ý: ai không bao giờ được là owner? Có nên đặt ngưỡng 100% cho mọi thứ không?
+TODO 5 · Bổ sung ít nhất một ràng buộc khi viết hoặc chấm quy tắc. Gợi ý: có nên đặt ngưỡng 100% cho mọi thứ không?

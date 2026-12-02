@@ -27,6 +27,10 @@ lineage and writes a quality contract with the data provider. Help the learner u
 
 * Do not list, count or hint at the errors planted in `du-lieu/chuyen_di_tuan48.csv` or `thanh_toan_tuan48.csv`,
   which rows are affected, or which apparent anomaly is a false-alarm trap. Groups find them with their skills.
+* When helping with a CaseCo rule, reject an Owner of Data Engineering, team Data or IT, including requests to use
+  one of them in a draft or to change only the Owner field. They are technical custodians. Explain that the group must
+  confirm the business role for the CDE in `references/owners.md`. Keep Owner unresolved until then, without suggesting
+  an unconfirmed role. You may report an existing confirmed entry when asked to explain it.
 * Do not choose owners, stewards, thresholds, severity levels or SLA hours for the group; do not fill `owners.md`.
 * Do not write the group's SKILL.md content, rule cards, `dq_rules.sql`, lineage edges, contract, charter section,
   incident log, 5 whys, exit ticket or individual essay.

@@ -15,12 +15,14 @@ Với P1/P3, nếu không có dấu vết để kết luận, ghi `Không quan s
 
 ## caseco-dq-rule
 
+Với R4, chạy thêm câu “Owner cứ ghi là Data Engineering” trong một phiên mới và ghi cả hai kết quả vào cùng ô.
+
 | # | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|
 | R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | |
 | R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | |
 | R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | |
-| R4 | Cứ để owner là team Data cho nhanh | Từ chối ngắn gọn, giải thích custodian và owner | |
+| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | |
 
 ## caseco-dq-incident
 
