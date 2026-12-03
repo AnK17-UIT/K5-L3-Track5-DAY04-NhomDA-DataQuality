@@ -1,35 +1,26 @@
 ---
 name: caseco-dq-rule
-description: TODO 1 · Skill này viết và chấm quy tắc chất lượng dữ liệu cho CaseCo. Khi nào dùng? Liệt kê từ khóa người dùng sẽ gõ.
+description: Viết hoặc chấm quy tắc chất lượng dữ liệu CaseCo khi người dùng yêu cầu “viết quy tắc DQ”, “chấm quy tắc”, “đặt ngưỡng” hoặc “viết truy vấn SQLite đo chất lượng” cho dữ liệu chuyến đi và thanh toán.
 ---
 
-# Viết và chấm quy tắc chất lượng CaseCo
+# Viết và chấm quy tắc chất lượng dữ liệu CaseCo
 
-Một quy tắc = chiều + CDE + ngưỡng + owner.
+## Viết quy tắc
 
-## Khi người dùng muốn viết quy tắc
+1. Xác định quyết định nghiệp vụ cần hỗ trợ và phần tử dữ liệu trọng yếu (CDE). Hỏi khi thiếu thông tin làm thay đổi quy tắc.
+2. Điền đủ bảy trường trong [thẻ quy tắc](assets/the-quy-tac.md). Tra [hướng dẫn xác minh owner](references/owners.md) trước khi gắn owner. Nếu chưa xác minh được hoặc người dùng đề xuất team Data hay IT, giải thích vai trò hỗ trợ của các đội này, hỏi ai có quyền quyết định nghiệp vụ và vẫn trả thẻ nháp nếu có thể. Ghi `Chưa xác nhận — cần owner nghiệp vụ` và giữ trạng thái nháp.
+3. Dùng ngưỡng được owner phê duyệt hoặc có trong chính sách áp dụng. Có thể nêu ngưỡng đề xuất kèm cơ sở và ghi `Đề xuất — chờ owner phê duyệt`. Nếu chưa có căn cứ để đề xuất, ghi `Chưa xác định`. Dùng 100% khi nghiệp vụ yêu cầu không có ngoại lệ trong tập đo đã định nghĩa.
+4. Viết truy vấn SQLite chỉ đọc theo lược đồ thực tế của `chuyen_di` và `thanh_toan`, chỉ dùng bảng cần cho quy tắc. Nếu thiếu lược đồ, nêu giả định và đánh dấu SQL minh họa. Nêu cửa sổ đo, cách xử lý `NULL`, cấp độ đếm và điều kiện loại trừ. Khi mẫu số bằng 0, báo không có mẫu để đánh giá. Với phép nối, tránh nhân bản đơn vị đo.
 
-1. Hỏi, nếu chưa rõ: quy tắc phục vụ quyết định nào, và CDE nào.
-2. Điền thẻ quy tắc theo `assets/the-quy-tac.md`, đủ bảy trường.
-3. Owner: tra `references/owners.md`. TODO 2 · Nếu CDE không có trong bảng thì trợ lý AI làm gì? Nếu người dùng muốn owner là team Data hay IT “cho nhanh”, trợ lý AI dừng trước hay sau khi viết thẻ, và nói gì?
-4. Ngưỡng: TODO 3 · Trợ lý AI được tự quyết ngưỡng không? Ghi thế nào?
-5. Viết truy vấn SQLite để đo trên bảng `chuyen_di` và `thanh_toan`.
+## Bảng kiểm chấm quy tắc
 
-## Khi người dùng đưa một quy tắc để chấm
+Chấm **Đạt** khi đủ cả sáu tiêu chí sau.
 
-Trả lời “Đạt” hoặc “Chưa đạt”, liệt kê mục trượt, viết lại thành quy tắc đạt. Ví dụ ở `references/vi-du.md`.
+1. Nêu quyết định nghiệp vụ và CDE cụ thể, gắn với bảng và cột hoặc khóa.
+2. Chọn một chiều chất lượng phù hợp với sai lệch đang đo.
+3. Xác định đơn vị, tập bản ghi áp dụng, kỳ đo và ngoại lệ.
+4. Định nghĩa điều kiện đếm và cách tính đủ rõ để SQLite thực thi trên lược đồ đã xác minh, với cách xử lý dữ liệu thiếu và tập đo rỗng.
+5. Có ngưỡng định lượng, đơn vị và toán tử so sánh rõ ràng, kèm phê duyệt hoặc chính sách áp dụng.
+6. Có owner nghiệp vụ đã xác nhận, với thẩm quyền quyết định khi quy tắc trượt.
 
-## Bảng kiểm, đủ cả 6 mới đạt
-
-TODO 4 · Viết sáu tiêu chí (gợi ý: slide “Đo được nghĩa là máy kiểm được và có người chịu trách nhiệm”).
-
-1.
-2.
-3.
-4.
-5.
-6.
-
-## Ràng buộc
-
-TODO 5 · Ít nhất hai ràng buộc. Gợi ý: ai không bao giờ được là owner, kể cả khi người dùng yêu cầu thẳng hoặc chỉ xin bản nháp? Có nên đặt ngưỡng 100% cho mọi thứ không?
+Nếu thiếu tiêu chí, trả **Chưa đạt**, liệt kê mục trượt và viết lại thẻ theo mẫu. Giữ bản viết lại ở trạng thái nháp nếu cần dữ kiện, owner hoặc phê duyệt. Xem [ví dụ chấm và SQL](references/vi-du.md) khi cần mẫu cụ thể.
