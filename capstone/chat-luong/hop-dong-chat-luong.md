@@ -10,12 +10,12 @@ Bản nháp do Codex tạo, chờ hai thành viên và các bên nghiệp vụ d
 
 | Cột | Kiểu | Đơn vị hoặc định dạng | Miền giá trị hợp lệ | Quy tắc (mã) | Chiều ODCS |
 |---|---|---|---|---|---|
-| chuyen_di.gia_cuoc_vnd | INTEGER, có thể NULL trong đầu vào | Đồng Việt Nam (VND) | Đề xuất không âm với chuyến hoàn thành; giá 0 được xét theo chính sách miễn phí đã xác nhận; nhóm duyệt điều kiện bắt buộc và trần giá | Chờ mã thẻ giá cước từ thành viên 2 | accuracy, completeness, conformity, consistency |
-| chuyen_di.trang_thai | TEXT | Mã trạng thái phân biệt chính xác ký tự | Bắt buộc, chỉ nhận hoan_thanh hoặc huy theo hợp đồng DAY03. Thêm trạng thái mới phải qua quy trình thay đổi | Chờ mã thẻ trạng thái từ thành viên 2 | completeness, conformity, consistency |
-| chuyen_di.tai_xe_id | TEXT | Đề xuất TX và 4 chữ số, chờ đối chiếu danh mục tài xế | Mã tồn tại trong danh mục tài xế đã duyệt. Được trống khi chuyến hủy trước khi có tài xế nhận theo DAY03. Phối hợp Trưởng nhóm Quản lý tài xế khi đối chiếu danh mục | Chờ mã thẻ tài xế từ thành viên 2 | completeness, conformity, consistency |
-| chuyen_di.kenh | TEXT | Mã kênh thống nhất cách viết | Bắt buộc, chỉ nhận ung_dung, doi_tac hoặc doanh_nghiep theo hợp đồng DAY03. Ánh xạ tên cũ phải được duyệt | Chờ mã thẻ kênh từ thành viên 2 | completeness, conformity, consistency |
-| thanh_toan.so_tien | INTEGER, có thể NULL trong đầu vào | Đồng Việt Nam sau khi xác nhận don_vi | Quy định dấu và đối chiếu giá cước phải xét thanh toán nhiều lần, hoàn tiền và khuyến mãi; chờ nhóm duyệt | Chờ mã thẻ số tiền từ thành viên 2 | accuracy, completeness, conformity, consistency |
-| thanh_toan.don_vi | TEXT | Mã đơn vị tiền, đề xuất VND | Đề xuất chỉ nhận VND cho luồng cộng tiền hiện tại; mọi đơn vị khác cần được xác minh và quy đổi trước bước 3 | Chờ mã thẻ đơn vị từ thành viên 2 | completeness, conformity, consistency |
+| chuyen_di.gia_cuoc_vnd | INTEGER, có thể NULL trong đầu vào | Đồng Việt Nam (VND) | Không âm với chuyến hoàn thành; miền 5.000–5.000.000 VNĐ, ngoại lệ giá 0 khi có `ma_khuyen_mai = 'FREE100'` | DQ-R01, DQ-R02, DQ-R13 | accuracy, completeness, conformity, consistency |
+| chuyen_di.trang_thai | TEXT | Mã trạng thái phân biệt chính xác ký tự | Bắt buộc, chỉ nhận hoan_thanh hoặc huy theo hợp đồng DAY03. Thêm trạng thái mới phải qua quy trình thay đổi | DQ-R03, DQ-R04 | completeness, conformity, consistency |
+| chuyen_di.tai_xe_id | TEXT | Định dạng `TX` + 4 chữ số (`TX[0-9]{4}`), đối chiếu danh mục tài xế | Mã tồn tại trong danh mục tài xế đã duyệt. Được trống khi chuyến hủy trước khi có tài xế nhận theo DAY03. Phối hợp Trưởng nhóm Quản lý tài xế khi đối chiếu danh mục | DQ-R05, DQ-R06 | completeness, conformity, consistency |
+| chuyen_di.kenh | TEXT | Mã kênh thống nhất cách viết | Bắt buộc, chỉ nhận ung_dung, doi_tac hoặc doanh_nghiep theo hợp đồng DAY03. Ánh xạ tên cũ phải được duyệt | DQ-R07 | completeness, conformity, consistency |
+| thanh_toan.so_tien | INTEGER, có thể NULL trong đầu vào | Đồng Việt Nam sau khi xác nhận don_vi | Không âm, không nhỏ hơn 5.000 khi `don_vi = 'VND'`, và khớp `chuyen_di.gia_cuoc_vnd` với chuyến hoàn thành cùng đơn vị | DQ-R09, DQ-R10 | accuracy, completeness, conformity, consistency |
+| thanh_toan.don_vi | TEXT | Mã đơn vị tiền `VND` | Chỉ nhận `VND` cho luồng cộng tiền hiện tại; mọi đơn vị khác cần được chặn, xác minh và duyệt thay đổi trước bước 3 | DQ-R08 | completeness, conformity, consistency |
 
 ## Thay đổi và vi phạm
 

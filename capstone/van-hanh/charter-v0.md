@@ -1,4 +1,4 @@
-# Charter quản trị dữ liệu CaseCo · v0 · Nhóm …
+# Charter quản trị dữ liệu CaseCo · v0 · Nhóm DA
 
 > Charter này lớn dần qua 13 ngày. Ngày 4 bắt buộc mục "Lineage và chất lượng dữ liệu" (mốc trước buổi Ngày 5). Mục "Glossary & catalog" chép từ repo Ngày 3. Các mục khác để nguyên dòng "Điền ở Ngày …".
 
@@ -29,9 +29,9 @@ Bản nháp do Codex tạo, chờ AnK17-UIT và NguyenQuangDunghe161764 duyệt 
 - Owner chương trình chất lượng dữ liệu: Chủ tịch Hội đồng dữ liệu.
 
   Nhóm đã xác nhận chức danh này cho DAY04. Owner từng CDE theo owners.md. Trưởng Data Engineering thực thi kiểm tra và vận hành với vai trò custodian.
-- CDE trọng yếu gồm gia_cuoc_vnd, trang_thai, tai_xe_id. Cuối DAY04 cần ít nhất 2 thẻ cho mỗi CDE. Trước DAY05 cần ít nhất 12 thẻ phủ sáu chiều và có đối chiếu hai bảng. Đây là chỉ tiêu của đề, số thẻ thực tế chờ thành viên 2 hoàn thiện quy-tac-cde.md.
-- Mức sự cố 1 ảnh hưởng quyết định chưa khoanh vùng, mức 2 đã khoanh vùng và cách ly được, mức 3 theo dõi khi chưa thấy ảnh hưởng quyết định hiện tại. Đây là phân loại đề xuất trong skill incident. Nhóm đã chốt SLA khoanh vùng tính từ lúc phát hiện là 2 giờ cho mức 1, 8 giờ cho mức 2, 24 giờ cho mức 3. Thành viên 2 đồng bộ vào sla.csv theo từng mã luật.
-- Luật chặn, cách ly và cảnh báo chờ mã thực tế trong bộ thẻ. Đề xuất chặn đầu ra khi lỗi chưa khoanh vùng làm sai quyết định tiền bạc hoặc tài xế, cách ly nếu xác định được phần sai, cảnh báo cho nghi vấn ít ảnh hưởng đã có phương án theo dõi. Owner duyệt hành động, custodian thực thi.
+- CDE trọng yếu gồm `gia_cuoc_vnd`, `trang_thai`, `tai_xe_id`, `kenh`, `so_tien`, `don_vi`. Bộ quy tắc hiện có **14 thẻ** (`DQ-R01`–`DQ-R14`) trong [quy-tac-cde.md](../chat-luong/quy-tac-cde.md), phủ đủ sáu chiều chất lượng, có quy tắc đối chiếu hai bảng (`DQ-R10`), kèm SQL chạy được trong [dq_rules.sql](../chat-luong/dq_rules.sql).
+- Mức sự cố 1 ảnh hưởng quyết định chưa khoanh vùng, mức 2 đã khoanh vùng và cách ly được, mức 3 theo dõi khi chưa thấy ảnh hưởng quyết định hiện tại. Nhóm đã chốt SLA khoanh vùng tính từ lúc phát hiện là **2 giờ** cho mức 1, **8 giờ** cho mức 2, **24 giờ** cho mức 3, đồng bộ toàn bộ 14 quy tắc trong [sla.csv](../chat-luong/sla.csv).
+- Phân loại hành động khi trượt đã đồng bộ theo mã: **chặn** (`DQ-R03`, `DQ-R08`, `DQ-R09`, `DQ-R13` — mức 1, 2 giờ), **cách ly** (`DQ-R01`, `DQ-R02`, `DQ-R05`, `DQ-R06`, `DQ-R07`, `DQ-R10`, `DQ-R11` — mức 2, 8 giờ), và **cảnh báo** (`DQ-R04`, `DQ-R12`, `DQ-R14` — mức 3, 24 giờ). Owner duyệt hành động, custodian thực thi.
 - [Lineage cột](../chat-luong/lineage-cot.md) lần theo cả bước 3 và bước 4. Rủi ro đổi đơn vị so_tien đi thẳng vào SUM ở báo cáo doanh thu cần được ưu tiên xác minh. Bước 4 đọc bảng gốc nên cần kiểm tra riêng đường đặc trưng tài xế.
 - [Hợp đồng với bên cung cấp](../chat-luong/hop-dong-chat-luong.md) bao phủ sáu cột. Báo trước 14 ngày qua #data-contracts và email tới các bên dùng. Trưởng khối Vận hành quyết định chặn nguồn chuyen_di, Trưởng khối Tài chính quyết định chặn nguồn thanh_toan. Chủ tịch Hội đồng dữ liệu ký duyệt thay đổi đơn vị tiền hoặc ảnh hưởng liên khối. Trưởng Data Engineering thực thi. Thử lại dữ liệu mẫu và các luật trước thời điểm hiệu lực.
 - Ví dụ chi phí 1-10-100 của CaseCo là giả định minh họa, chờ nhóm duyệt. Với một lỗi đơn vị tiền, giả sử chi phí chặn ở nguồn là 100.000 đồng, sửa sau khi vào kho là 1.000.000 đồng, để lọt tới quyết định là 10.000.000 đồng. Giả định tương ứng với 1, 10 và 100 đơn vị công sức xử lý và đối soát, mỗi đơn vị 100.000 đồng. Đây chưa phải chi phí quan sát thực tế.

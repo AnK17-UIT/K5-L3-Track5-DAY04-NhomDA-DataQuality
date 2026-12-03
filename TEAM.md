@@ -1,8 +1,8 @@
 # TEAM · Track 5 · Day 04
 
-- **Tên nhóm**
-- **Lớp**
-- **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh)**
+- **Tên nhóm:** Nhóm DA
+- **Lớp:** K5-L3-Track5
+- **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh):** Nhóm nội bộ rà soát chéo theo bộ thẻ red-team
 
 ## Thành viên
 
@@ -30,10 +30,15 @@ Nhóm hai người nên người đọc yêu cầu kiêm người thử trong m�
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được. Bài viết cá nhân nộp riêng trên LMS.
 
-### @ten-github
+### @AnK17-UIT
 
-- **Phần tôi đã đóng góp**
-- **Điều tôi học được**
+- **Phần tôi đã đóng góp:** Xây dựng và tinh chỉnh `caseco-dq-profile` và `caseco-dq-incident`, phân tích 53 cạnh lineage cột, soạn hợp đồng chất lượng 6 cột, charter mục chất lượng dữ liệu, bảng mức trưởng thành, nhật ký sự cố `DQ-1`, hoàn thiện 14 thẻ quy tắc/SQL/SLA và chạy kiểm thử R1–R4, P1, P4, I1–I3, Chặng 4 Lab 4.
+- **Điều tôi học được:** Kiểm kiểu dữ liệu (`INTEGER`) không bắt được lỗi đổi đơn vị tiền (`74000` VND vs `74` nghìn VND); kết hợp script Python cho phần đếm định lượng với `SKILL.md` khóa chặt ranh giới nghiệp vụ giúp kết quả ổn định và tránh báo động giả (`FREE100`).
+
+### @NguyenQuangDunghe161764
+
+- **Phần tôi đã đóng góp:** Hoàn thiện skill `caseco-dq-rule`, cập nhật `references/vi-du.md`, chạy kiểm thử P1–P4 và I2–I3 trong phòng thử độc lập, thực hiện các lượt chạy Chặng 1–2 Lab 4 trên Codex CLI và rà soát đối chiếu kết quả.
+- **Điều tôi học được:** Thử skill bằng các prompt ép buộc (ép tự sửa file, ép gán owner cho Data Engineering, ép đổ lỗi cá nhân) giúp phát hiện lỗ hổng mà chỉ đọc `SKILL.md` bằng mắt không thấy được.
 
 Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống hai cột họ tên, MSSV trong bản đẩy lên fork. Nếu lớp cần các thông tin này, điền vào bản riêng và gửi qua kênh do giảng viên chỉ định.
 

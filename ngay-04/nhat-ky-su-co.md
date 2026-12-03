@@ -6,7 +6,7 @@ Bản nháp do Codex kiểm tra dữ liệu và SQL để nhóm review. Mục d�
 
 | Trường | Giá trị |
 |---|---|
-| Quy tắc trượt | Chưa có quy tắc đã duyệt. Cần luật kiểm đơn vị thanh toán trước bước 3, thành viên 2 gán mã sau khi hoàn thiện thẻ. |
+| Quy tắc trượt | `DQ-R08` (`thanh_toan.don_vi` phải là `VND`, hành động chặn, mức 1, SLA 2 giờ) và `DQ-R09` (miền số tiền thanh toán). |
 | Phát hiện lúc, bởi | 2026-12-03 09:50:14 +07:00, Codex đối chiếu CSV bản sao phòng thử và chạy SQL gốc trong SQLite in-memory. |
 | Mức độ | 2 (đề xuất chờ nhóm duyệt) vì đã xác định được 15 dòng thanh toán và đường truyền vào doanh thu. Nếu có bằng chứng quyết định doanh thu đã dùng số sai hoặc không khoanh được phạm vi sử dụng, đánh giá lại mức 1. |
 | Owner | Trưởng khối Tài chính |
