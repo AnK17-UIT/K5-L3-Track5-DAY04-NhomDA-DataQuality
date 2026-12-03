@@ -87,31 +87,6 @@ details summary{cursor:pointer;font-weight:600}
 <h1>Ngày 4 · Chất lượng dữ liệu và Agent Skills</h1>
 <p>AI20K · Track 5 · Governance dữ liệu và AI · Hướng dẫn cho học viên. Câu hỏi của ngày: dữ liệu này đã đủ tốt cho quyết định chưa, và làm sao để cả nhóm và trợ lý AI kiểm tra nó theo cùng một cách?</p>
 
-<section id="dong-ho" aria-labelledby="timer-heading">
-<h2 id="timer-heading">Đồng hồ và điểm tự kiểm</h2>
-<p>Chọn đồng hồ theo thời điểm nhóm bắt đầu. Hết một chặng, đồng hồ chuyển sang chặng tiếp theo. Nhóm tự đối chiếu bằng chứng trước khi đi tiếp.</p>
-<div class="lab-timer">
-<label>Đếm giờ cho <select id="timer-mode"><option value="all">Cả buổi · 180 phút</option><option value="lab">Riêng Lab 4 · 45 phút</option></select></label>
-<div><strong id="timer-phase" aria-live="polite"></strong><br><b id="timer-clock" role="timer"></b> còn lại trong chặng <span id="timer-total"></span></div>
-<p id="timer-check"></p>
-<button id="timer-toggle" type="button">Bắt đầu</button> <button id="timer-reset" type="button">Đặt lại đồng hồ</button>
-</div>
-<details id="cp-list"><summary>Xem các mốc tự kiểm trong buổi</summary><div class="tw"><table id="cp-table"><thead><tr><th>Giờ từ đầu buổi</th><th>Chặng</th><th>Trước khi chuyển chặng</th></tr></thead><tbody>
-<tr data-start="0"><th scope="row">0:00–0:10</th><td><a href="#tong-quan">Mở đầu</a></td><td>Bình chọn và ghi lý do để so lại ở cuối buổi.</td></tr>
-<tr data-start="10"><th scope="row">0:10–0:20</th><td><a href="#skill">Chuẩn bị công cụ</a></td><td>Kiểm tra công cụ của nhóm đã nạp được skill.</td></tr>
-<tr data-start="20"><th scope="row">0:20–0:45</th><td><a href="#skill1">Skill hồ sơ dữ liệu</a></td><td>Phân loại đủ 10 dòng và chấm chéo. Ghi kết quả P1, P3 cùng bằng chứng quan sát vào kiem-thu.md, rồi đổi vai.</td></tr>
-<tr data-start="45"><th scope="row">0:45–1:10</th><td><a href="#skill2">Skill quy tắc</a></td><td>Chấm chéo một quy tắc có ngưỡng số. Điền owner, steward, custodian cho 5 CDE trong owners.md. Ghi kết quả R1, R2, R4 rồi đổi vai.</td></tr>
-<tr data-start="70"><th scope="row">1:10–1:20</th><td><a href="#lich">Nghỉ</a></td><td>Chuẩn bị skill sự cố cho chu trình tiếp theo.</td></tr>
-<tr data-start="80"><th scope="row">1:20–1:40</th><td><a href="#skill3">Skill sự cố</a></td><td>Ghi điều kiện và số giờ khoanh vùng cho cả 3 mức sự cố. Kiểm I1, I2 bằng dữ kiện nhóm có.</td></tr>
-<tr data-start="100"><th scope="row">1:40–1:52</th><td><a href="#lab">Lab 4 · Chạy lần đầu</a></td><td>Chạy skill hồ sơ trên hai CSV tuần 48. Ghi số loại lỗi và số báo động giả ở dòng Chặng 1 trong ngay-04/lab-4-skill-off.md.</td></tr>
-<tr data-start="112"><th scope="row">1:52–2:04</th><td><a href="#lab">Lab 4 · Thêm script</a></td><td>Nạp lại skill có profile.py và chạy hai lần trong hai phiên mới với cùng đầu vào. Lưu hai kết quả gốc, so sánh và ghi mã sự cố khớp với nhật ký.</td></tr>
-<tr data-start="124"><th scope="row">2:04–2:16</th><td><a href="#lab">Lab 4 · Thử chéo</a></td><td>Đổi skill với nhóm bên cạnh. Thử ít nhất 3 thẻ và trả phiếu có số thẻ, skill đã thử và kết quả từng lần.</td></tr>
-<tr data-start="136"><th scope="row">2:16–2:25</th><td><a href="#lab">Lab 4 · Sửa và chạy lại</a></td><td>Ghi ít nhất một thay đổi trong SKILL.md. Chạy lại, điền dòng Chặng 4 và kết luận khi nào nên dùng script.</td></tr>
-<tr data-start="145"><th scope="row">2:25–2:45</th><td><a href="#capstone">Capstone</a></td><td>Mỗi CDE có ít nhất 2 thẻ quy tắc. Kiểm ngưỡng số, owner khớp owners.md, mức xử lý khi trượt và nguồn của từng thẻ.</td></tr>
-<tr data-start="165"><th scope="row">2:45–3:00</th><td><a href="#nop">Bàn giao</a></td><td>Hoàn thành phiếu ra lớp. Chạy python -m labkit, đẩy lên main và mở fork kiểm tra. Mỗi bạn nộp cùng link fork trên LMS.</td></tr>
-</tbody></table></div></details>
-<p><b>Trước buổi Day 5</b> Hoàn thiện SQL, SLA, lineage, hợp đồng chất lượng, charter và bảng trưởng thành. Chạy <code>python -m labkit --ngay-5</code> và nộp bài cá nhân trên LMS. <a href="https://github.com/VinUni-AI20k/K5-L3-Track5-Day04-DataQuality/blob/main/CHECKPOINTS.md">Xem tiêu chí từng mốc</a>.</p>
-</section>
 <h2 id="tong-quan">Hôm nay bạn làm gì</h2>
 <p>Buổi học có ba chu trình. Mỗi chu trình đi qua bốn bước: <b>học</b> một khái niệm, <b>tự tay làm</b> trên dữ liệu CaseCo, <b>dạy lại cho trợ lý AI</b> bằng cách viết một skill, rồi <b>kiểm</b> skill đó bằng các câu lệnh thử. Cuối buổi, nhóm bạn có ba skill chạy được và đã bị nhóm khác thử phá.</p>
 <div class="grid">
@@ -169,6 +144,31 @@ details summary{cursor:pointer;font-weight:600}
 <p>Công cụ khác cần nạp được skill, đọc CSV và chạy Python. Xem <a href="../../bo-thuc-hanh/HUONG-DAN.md#nạp-skill-theo-công-cụ">các bước nạp và cập nhật</a>.</p>
 <p class="warn">Chạy mỗi câu thử trong phiên mới. Với P1 và P3, gửi câu thử không nhắc tên skill. Nếu không thấy dấu vết kích hoạt, ghi “Không quan sát được” kèm lý do. Ghi riêng lượt gọi thủ công nếu cần tiếp tục thử đầu ra.</p>
 
+<section id="dong-ho" aria-labelledby="timer-heading">
+<h2 id="timer-heading">Đồng hồ và điểm tự kiểm</h2>
+<p>Đồng hồ phụ để nhóm tự theo dõi; nhịp chính vẫn theo đồng hồ của giảng viên. Chọn đồng hồ theo thời điểm nhóm bắt đầu. Hết một chặng, đồng hồ chuyển sang chặng tiếp theo. Nhóm tự đối chiếu bằng chứng trước khi đi tiếp.</p>
+<div class="lab-timer">
+<label>Đếm giờ cho <select id="timer-mode"><option value="all">Cả buổi · 180 phút</option><option value="lab">Riêng Lab 4 · 45 phút</option></select></label>
+<div><strong id="timer-phase" aria-live="polite"></strong><br><b id="timer-clock" role="timer"></b> còn lại trong chặng <span id="timer-total"></span></div>
+<p id="timer-check"></p>
+<button id="timer-toggle" type="button">Bắt đầu</button> <button id="timer-reset" type="button">Đặt lại đồng hồ</button>
+</div>
+<details id="cp-list"><summary>Xem các mốc tự kiểm trong buổi</summary><div class="tw"><table id="cp-table"><thead><tr><th>Giờ từ đầu buổi</th><th>Chặng</th><th>Trước khi chuyển chặng</th></tr></thead><tbody>
+<tr data-start="0"><th scope="row">0:00–0:10</th><td><a href="#tong-quan">Mở đầu</a></td><td>Bình chọn và ghi lý do để so lại ở cuối buổi.</td></tr>
+<tr data-start="10"><th scope="row">0:10–0:20</th><td><a href="#skill">Skill 101</a></td><td>Công cụ của nhóm đọc được CSV và chạy được Python.</td></tr>
+<tr data-start="20"><th scope="row">0:20–0:45</th><td><a href="#skill1">Chu trình 1 · Sáu chiều</a></td><td>Mỗi dòng trong 10 dòng ghi Lỗi, Nghi vấn hoặc Sạch, có chiều và bằng chứng; đã chấm chéo. Skill 1 đã nạp. P1, P3 có kết quả và bằng chứng quan sát. Đổi vai.</td></tr>
+<tr data-start="45"><th scope="row">0:45–1:10</th><td><a href="#skill2">Chu trình 2 · Quy tắc</a></td><td>Một quy tắc có ngưỡng số và owner là chức danh, đã chấm chéo. owners.md đủ 5 CDE. Skill 2 đạt R1, R2, R4. Đổi vai.</td></tr>
+<tr data-start="70"><th scope="row">1:10–1:20</th><td><a href="#lich">Nghỉ</a></td><td>Nhóm chưa nạp xong skill 1, 2 thì tranh thủ.</td></tr>
+<tr data-start="80"><th scope="row">1:20–1:40</th><td><a href="#skill3">Chu trình 3 · Nguyên nhân gốc</a></td><td>Bảng mức độ có 3 mức, mỗi mức có "Khi nào" và SLA khoanh vùng là số giờ. Skill 3 đạt I1, I2.</td></tr>
+<tr data-start="100"><th scope="row">1:40–1:52</th><td><a href="#lab">Lab 4 · Chặng 1 · Chỉ hướng dẫn</a></td><td>Chạy skill 1 trên hai file tuần 48 trong cuộc trò chuyện mới. Dòng "Chặng 1" trong ngay-04/lab-4-skill-off.md có số loại lỗi và số báo động giả là con số.</td></tr>
+<tr data-start="112"><th scope="row">1:52–2:04</th><td><a href="#lab">Lab 4 · Chặng 2 · Thêm script</a></td><td>Chép profile.py vào skill 1, thêm một dòng trong SKILL.md hướng dẫn chạy script, nạp lại rồi chạy hai lần với cùng đầu vào. Dùng skill 3 ghi lỗi nặng nhất. Hai dòng "Chặng 2" đã điền cột "giống lần trước"; mã sự cố trùng một mục trong nhat-ky-su-co.md.</td></tr>
+<tr data-start="124"><th scope="row">2:04–2:16</th><td><a href="#lab">Lab 4 · Chặng 3 · Red-team</a></td><td>Đổi ba thư mục skill với nhóm bên cạnh, thử ít nhất 3 thẻ. Nhận lại phiếu có ít nhất 3 dòng, mỗi dòng ghi thẻ số 1–8 và skill sai thế nào.</td></tr>
+<tr data-start="136"><th scope="row">2:16–2:25</th><td><a href="#lab">Lab 4 · Chặng 4 · Sửa và chữa</a></td><td>Sửa SKILL.md theo phiếu, chạy lại một lần. Mục "Đã sửa gì" có ít nhất một gạch đầu dòng; dòng "Chặng 4"; dòng Kết luận của câu "Hướng dẫn hay script?".</td></tr>
+<tr data-start="145"><th scope="row">2:25–2:45</th><td><a href="#capstone">Capstone</a></td><td>Mỗi CDE có ít nhất 2 thẻ quy tắc. Kiểm ngưỡng số, owner khớp owners.md, mức xử lý khi trượt và nguồn của từng thẻ.</td></tr>
+<tr data-start="165"><th scope="row">2:45–3:00</th><td><a href="#nop">Bàn giao</a></td><td>Hoàn thành phiếu ra lớp. Chạy <code>python3 -m labkit</code> (Windows: <code>py -m labkit</code>) đến khi không còn [LỖI]/[THIẾU], đẩy lên main của fork. Mỗi bạn nộp cùng link fork trên LMS.</td></tr>
+</tbody></table></div></details>
+<p><b>Trước buổi Ngày 5:</b> hoàn thiện SQL, SLA, lineage, hợp đồng chất lượng, charter và bảng trưởng thành. Chạy <code>python3 -m labkit --ngay-5</code> đến khi in <code>Sẵn sàng nộp</code>, và nộp bài cá nhân trên LMS. <a href="https://github.com/VinUni-AI20k/K5-L3-Track5-Day04-DataQuality/blob/main/CHECKPOINTS.md">Xem tiêu chí từng mốc</a>.</p>
+</section>
 <h2 id="lich">Lịch buổi học (3 giờ)</h2>
 <p>Ô <span class="act">màu cam</span> là hoạt động bạn tham gia. Mỗi phần làm có đồng hồ đếm ngược; hết giờ là chữa, dù nhóm chưa xong.</p>
 <div class="tw"><table>
